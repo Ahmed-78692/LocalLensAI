@@ -26,10 +26,10 @@ app.get('/api/health', (req, res) => {
 
 // Serve frontend in production
 if (process.env.NODE_ENV === 'production') {
-  const clientBuild = path.join(__dirname, '../../client/dist');
+  const clientBuild = path.resolve(__dirname, '../../client/dist');
   app.use(express.static(clientBuild));
   app.get('*', (req, res) => {
-    res.sendFile(path.join(clientBuild, 'index.html'));
+    res.sendFile(path.resolve(clientBuild, 'index.html'));
   });
 }
 
